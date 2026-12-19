@@ -31,7 +31,7 @@ A Python command-line tool to automate initial *data profiling* for local tabula
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/data-profiling-cli.git
+git clone https://github.com/angelaboni/data-profiling-cli.git
 cd data-profiling-cli
 
 python -m venv venv
