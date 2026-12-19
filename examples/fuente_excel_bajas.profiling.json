@@ -1,0 +1,108 @@
+{
+  "fuente": "fuente_excel_bajas.xlsx",
+  "motor": "pandas",
+  "generado_en": "2026-12-19T14:19:10+00:00",
+  "filas": 625,
+  "columnas": 4,
+  "duplicados_exactos": 0,
+  "pct_duplicados": 0.0,
+  "memoria_mb": 0.04,
+  "alertas": [
+    "FORMATO ID MIXTO [id_empleado]: 3 patrones detectados (['AA-9999', 'AAA_9999', '9999']).",
+    "CONSTANTE [estado]: tiene 1 valor único.",
+    "CARACTERES ESPECIALES [estado]: se detectaron ['Ï'].",
+    "FECHA FUTURA [fecha_baja]: 16 fechas posteriores a hoy (máx: 2027-10-06).",
+    "NULOS ALTO [motivo_baja]: 34.4% nulos."
+  ],
+  "detalle_columnas": [
+    {
+      "columna": "id_empleado",
+      "dtype": "str",
+      "nulos": 0,
+      "pct_nulos": 0.0,
+      "vacios_str": 0,
+      "unicos": 625,
+      "pct_unicidad": 100.0,
+      "posible_pk": true,
+      "constante": false,
+      "len_min": 4,
+      "len_max": 8,
+      "top_3": {
+        "2448": 1,
+        "2115": 1,
+        "2065": 1
+      },
+      "patrones_id": {
+        "AA-9999": 222,
+        "AAA_9999": 207,
+        "9999": 196
+      }
+    },
+    {
+      "columna": "estado",
+      "dtype": "str",
+      "nulos": 0,
+      "pct_nulos": 0.0,
+      "vacios_str": 0,
+      "unicos": 1,
+      "pct_unicidad": 0.16,
+      "posible_pk": false,
+      "constante": true,
+      "len_min": 8,
+      "len_max": 8,
+      "top_3": {
+        "Ïnactivo": 625
+      },
+      "caracteres_especiales": [
+        "Ï"
+      ]
+    },
+    {
+      "columna": "fecha_baja",
+      "dtype": "str",
+      "nulos": 0,
+      "pct_nulos": 0.0,
+      "vacios_str": 0,
+      "unicos": 576,
+      "pct_unicidad": 92.16,
+      "posible_pk": false,
+      "constante": false,
+      "len_min": 10,
+      "len_max": 10,
+      "top_3": {
+        "2025-06-26": 4,
+        "2026-09-14": 3,
+        "2026-02-19": 2
+      },
+      "deteccion_fecha": {
+        "es_fecha_str": true,
+        "pct_match": 100.0,
+        "formatos_detectados": {
+          "ISO_DATE (YYYY-MM-DD)": 625
+        },
+        "tiene_no_iso": false,
+        "formatos_mixtos": false
+      },
+      "fecha_min": "2018-06-02",
+      "fecha_max": "2027-10-06"
+    },
+    {
+      "columna": "motivo_baja",
+      "dtype": "str",
+      "nulos": 215,
+      "pct_nulos": 34.4,
+      "vacios_str": 0,
+      "unicos": 4,
+      "pct_unicidad": 0.64,
+      "posible_pk": false,
+      "constante": false,
+      "len_min": 15,
+      "len_max": 30,
+      "top_3": {
+        "Cambio de rubro": 121,
+        "Mejor oferta económica": 104,
+        "Problemas con el clima laboral": 97
+      }
+    }
+  ]
+}
