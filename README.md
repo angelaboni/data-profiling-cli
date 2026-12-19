@@ -1,35 +1,37 @@
 # Data Profiling CLI (`profiling.py`)
 
-Herramienta de línea de comandos en Python para automatizar el peritaje inicial (*data profiling*) de archivos tabulares locales antes de ingerirlos o diseñar un ETL. Permite detectar rápido volumen, duplicados, nulos, posibles PKs y anomalías de calidad sin abrir el archivo ni explorar a mano.
+*[Versión en español](README.es.md)*
 
-## Características principales
+A Python command-line tool to automate initial *data profiling* for local tabular files before ingesting them or designing an ETL pipeline. It helps you quickly identify volume, duplicates, nulls, candidate primary keys, and data quality anomalies without opening the file or exploring it manually.
 
-- **Soporte multi-formato:** `.csv`, `.xlsx`, `.xls`, `.parquet` y `.json`.
-- **Doble motor de ejecución:**
-  - `pandas` (por defecto): análisis detallado de tipos, estadísticas numéricas, fechas y patrones de texto.
-  - `duckdb` (`--duckdb`): perfilado de archivos `.csv` y `.parquet` grandes directo desde disco sin cargar todo en RAM.
-- **Alertas automáticas:**
-  - Duplicados exactos (`pct_duplicados > 0`).
-  - Porcentaje alto de nulos (`> 20%`).
-  - Strings vacíos o solo espacios.
-  - Columnas constantes (1 solo valor único).
-  - Valores negativos en columnas numéricas.
-  - Fechas futuras (tanto en columnas `datetime` como en texto).
-  - Formatos de fecha no ISO o mixtos en columnas `str`.
-  - Formatos mezclados en posibles claves/IDs (ej. `9999` vs `AAA_9999` vs `AAA-9999`).
-  - Caracteres especiales inesperados (posibles problemas de encoding).
-- **Salida dual:** resumen rápido en consola + reporte estructurado en `.profiling.json` y documentación lista en `.profiling.md`.
+## Key Features
 
-## Requisitos
+* **Multi-format support:** `.csv`, `.xlsx`, `.xls`, `.parquet`, and `.json`.
+* **Dual execution engine:**
+  * `pandas` (default): detailed analysis of data types, numeric statistics, dates, and text patterns.
+  * `duckdb` (`--duckdb`): profiles large `.csv` and `.parquet` files directly from disk without loading everything into RAM.
+* **Automated alerts:**
+  * Exact duplicates (`pct_duplicados > 0`).
+  * High null percentage (`> 20%`).
+  * Empty or whitespace-only strings.
+  * Constant columns (only 1 unique value).
+  * Negative values in numeric columns.
+  * Future dates (in both `datetime` and string columns).
+  * Non-ISO or mixed date formats in string columns.
+  * Mixed formats in candidate keys/IDs (e.g., `9999` vs `AAA_9999` vs `AAA-9999`).
+  * Unexpected special characters (possible encoding issues).
+* **Dual output:** quick console summary + structured `.profiling.json` report and ready-to-share `.profiling.md` documentation.
 
-- Python 3.9+
-- `pandas`
-- Opcionales según formato o motor: `openpyxl` (`.xlsx` / `.xls`), `pyarrow` (`.parquet`), `duckdb` (archivos grandes con `--duckdb`)
+## Requirements
 
-## Instalación
+* Python 3.9+
+* `pandas`
+* Optional depending on format or engine: `openpyxl` (`.xlsx` / `.xls`), `pyarrow` (`.parquet`), `duckdb` (large files with `--duckdb`)
+
+## Installation
 
 ```bash
-git clone https://github.com/angelaboni/data-profiling-cli.git
+git clone https://github.com/YOUR_USERNAME/data-profiling-cli.git
 cd data-profiling-cli
 
 python -m venv venv
@@ -43,45 +45,45 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Uso
+## Usage
 
 ```bash
-python profiling.py <ruta_archivo> [opciones]
+python profiling.py <file_path> [options]
 ```
 
-### Opciones disponibles
+### Available Options
 
-| Flag | Descripción |
+| Flag | Description |
 | :--- | :--- |
-| `--duckdb` | Usa DuckDB para perfilar `.csv` o `.parquet` grandes directo desde disco. |
-| `--limit <N>` | Limita la cantidad de filas a muestrear (solo con `pandas`). |
-| `--sep <char>` | Separador para archivos CSV (default: `,`). |
-| `--encoding <enc>` | Encoding para archivos CSV (default: `utf-8`). |
-| `--out-dir <ruta>` | Carpeta de salida para los reportes (default: mismo directorio del archivo). |
+| `--duckdb` | Uses DuckDB to profile large `.csv` or `.parquet` files directly from disk. |
+| `--limit <N>` | Limits the number of rows to sample (`pandas` only). |
+| `--sep <char>` | Delimiter for CSV files (default: `,`). |
+| `--encoding <enc>` | Encoding for CSV files (default: `utf-8`). |
+| `--out-dir <path>` | Output directory for generated reports (default: same directory as input file). |
 
-### Ejemplos
+### Examples
 
 ```bash
-# Archivo local estándar (genera .profiling.json y .profiling.md)
-python profiling.py data/clientes.csv
+# Standard local file (generates .profiling.json and .profiling.md)
+python profiling.py data/customers.csv
 
-# CSV con separador punto y coma y encoding latin-1
-python profiling.py data/ventas.csv --sep ";" --encoding latin-1
+# CSV with semicolon delimiter and latin-1 encoding
+python profiling.py data/sales.csv --sep ";" --encoding latin-1
 
-# Archivo pesado con DuckDB
-python profiling.py data/gigante.parquet --duckdb
+# Large file with DuckDB
+python profiling.py data/large_dataset.parquet --duckdb
 
-# Guardar los reportes en una carpeta específica
-python profiling.py data/clientes.csv --out-dir reportes/
+# Save reports to a specific folder
+python profiling.py data/customers.csv --out-dir reports/
 ```
 
-## Salidas generadas
+## Generated Outputs
 
-- **Consola:** fuente, motor utilizado, filas, columnas, duplicados exactos, alertas automáticas y lista de posibles PKs individuales.
-- **JSON (`<archivo>.profiling.json`):** detalle completo de métricas y alertas por columna para consumo programático.
-- **Markdown (`<archivo>.profiling.md`):** reporte legible listo para adjuntar en Pull Requests, repositorios o Confluence.
+* **Console:** source name, engine used, rows, columns, exact duplicates, automated alerts, and candidate single-column PKs.
+* **JSON (`<file>.profiling.json`):** full breakdown of column metrics and alerts for programmatic consumption.
+* **Markdown (`<file>.profiling.md`):** clean, readable report ready to attach to Pull Requests, repositories, or Confluence.
 
-### Ejemplo de salida en consola
+### Sample Console Output
 
 ```text
 === PERITAJE: sample_bajas.xlsx (pandas) ===
@@ -99,7 +101,7 @@ Posibles PKs: ['id_empleado']
 
 ## Troubleshooting
 
-- **`UnicodeDecodeError` en CSV:** pasar `--encoding latin-1` (o el encoding que corresponda).
-- **CSV leído en una sola columna:** ajustar el separador con `--sep ";"` o `--sep "\t"`.
-- **Archivo muy grande / `MemoryError`:** usar `--duckdb` (en `.csv` / `.parquet`) o muestrear con `--limit` en `pandas`.
-- **Extensión no soportada:** el script lanza `ValueError` si el formato no está contemplado (o si se usa `--duckdb` con un archivo distinto a `.csv`/`.parquet`).
+* **`UnicodeDecodeError` on CSV:** pass `--encoding latin-1` (or the appropriate encoding).
+* **CSV read into a single column:** adjust the delimiter with `--sep ";"` or `--sep "\t"`.
+* **Very large file / `MemoryError`:** use `--duckdb` (for `.csv` / `.parquet`) or sample with `--limit` in `pandas`.
+* **Unsupported extension:** the script raises `ValueError` if the file format is not supported (or if `--duckdb` is used with a format other than `.csv`/`.parquet`).
